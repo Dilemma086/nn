@@ -1,0 +1,19 @@
+# Зависимости
+node_modules/
+dist/
+
+# Секреты (ВАЖНО!)
+.env
+.env.local
+*.pem
+*.key
+
+# Базы данных
+*.db
+*.sqlite
+requests.db
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+*.log
