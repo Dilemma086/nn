@@ -24,7 +24,7 @@ function App() {
   return (
     <div className="app-container">
       <header className="header">
-        <h1>Агентство недвижимости</h1>
+        <h1>Ю - Надежная недвижимость</h1>
         <p>Выберите интересующий раздел</p>
       </header>
 
