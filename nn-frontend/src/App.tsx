@@ -6,11 +6,15 @@ function App() {
   const [showChat, setShowChat] = useState(false); // Состояние для отображения чата
 
   useEffect(() => {
-    if (window.Telegram?.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
+  if (window.Telegram?.WebApp) {
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+    const bgColor = window.Telegram.WebApp.themeParams?.bg_color;
+    if (bgColor) {
+      document.body.style.backgroundColor = bgColor;
     }
-  }, []);
+  }
+}, []);
 
   const menuItems = [
     { id: 'buy', label: 'Покупка', icon: '🏠' },
