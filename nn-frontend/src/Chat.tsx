@@ -21,7 +21,7 @@ export default function Chat({ onClose }: ChatProps) {
   // Имитация приветствия от ИИ при открытии
   useEffect(() => {
     setMessages([
-      { role: 'assistant', text: 'Здравствуйте! Я ваш ИИ-помощник. Планируете купить или продать объект?' }
+      { role: 'assistant', text: 'Здравствуйте! Я Ваш ИИ-помощник. Подскажите, какой вопрос Вас интересует?'}
     ]);
   }, []);
 
@@ -31,8 +31,11 @@ export default function Chat({ onClose }: ChatProps) {
     const userMessage = input.trim();
     setInput('');
     
-    // Получаем ID пользователя из Telegram (или используем заглушку)
-    const userId = window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString() || 'test_user';
+    // Получаем данные пользователя из Telegram
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const userId = tgUser?.id?.toString() || 'test_user';
+    const username = tgUser?.username || 'no_username';
+    const firstName = tgUser?.first_name || 'Клиент';
 
     // Добавляем сообщение пользователя на экран
     const newHistory = [...messages, { role: 'user' as const, text: userMessage }];
@@ -44,7 +47,8 @@ export default function Chat({ onClose }: ChatProps) {
       const response = await axios.post('https://nad-net.ru/api/chat', {
         message: userMessage,
         userId: userId,
-        // Передаем историю диалога (без первого приветствия)
+        username: username,      
+        firstName: firstName,     
         history: messages.slice(1).map(m => ({ role: m.role, text: m.text }))
       });
 
