@@ -7,16 +7,18 @@ interface InfoPageProps {
   onBack: () => void;
   onApply: () => void;
 }
-useEffect(() => {
-  if (window.Telegram?.WebApp) {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.expand();
-    const scheme = window.Telegram.WebApp.colorScheme;
-    document.body.classList.toggle('dark-theme', scheme === 'dark');
-  }
-}, []);
+
 
 export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
+  useEffect(() => {
+  if (window.Telegram?.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+      const scheme = window.Telegram.WebApp.colorScheme;
+      document.body.classList.toggle('dark-theme', scheme === 'dark');
+    }
+  }, []);
+
   return (
     <div className="info-page">
       <div className="info-header">
