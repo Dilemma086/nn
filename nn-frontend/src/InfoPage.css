@@ -17,7 +17,11 @@
   border-radius: 12px;
   margin-bottom: 16px;
 }
-
+.info-content{
+  text-align: left;
+  padding: 1em;
+}
 .info-content p {
+  padding-top: 1em;
   color: var(--tg-theme-text-color, #000000);
 }
