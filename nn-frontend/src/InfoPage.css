@@ -1,0 +1,52 @@
+.info-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--tg-theme-bg-color, #ffffff);
+  color: var(--tg-theme-text-color, #000000);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: var(--tg-theme-link-color, #2AABEE);
+  cursor: pointer;
+  margin-right: 16px;
+}
+
+.info-content {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.info-content p {
+  margin: 0 0 12px 0;
+}
+
+.info-footer {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.apply-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--tg-theme-button-color, #2AABEE);
+  color: var(--tg-theme-button-text-color, #ffffff);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
