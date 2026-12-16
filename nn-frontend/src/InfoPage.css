@@ -38,3 +38,8 @@
   cursor: pointer;
   transition: transform 0.1s;
 }
+.info-footer{
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+}

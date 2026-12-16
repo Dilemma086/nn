@@ -12,8 +12,9 @@ export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
     <div className="info-page">
       <div className="info-header">
         <button className="back-btn" onClick={onBack}>← Назад</button>
+        <h1 className="info-title">{data.title}</h1>
       </div>
-      <h1 className="info-title">{data.title}</h1>
+      
       {data.subtitle && <h2 className="info-subtitle">{data.subtitle}</h2>}
       {data.image && (
         <img src={data.image} alt={data.title} className="info-image" />
