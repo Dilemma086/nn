@@ -66,5 +66,5 @@
 .info-footer{
   display: flex;
   justify-content: center;
-  gap: 1em;
+  margin: 20px;
 }
