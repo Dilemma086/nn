@@ -11,22 +11,27 @@ export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
   return (
     <div className="info-page">
       <div className="info-header">
-        <button className="back-btn" onClick={onBack}>← Назад</button>
+        <button className="back-btn" onClick={onBack}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
         <h1 className="info-title">{data.title}</h1>
       </div>
       
-      {data.subtitle && <h2 className="info-subtitle">{data.subtitle}</h2>}
+      
       {data.image && (
         <img src={data.image} alt={data.title} className="info-image" />
       )}
       <div className="info-content">
+        {data.subtitle && <h2 className="info-subtitle">{data.subtitle}</h2>}
         {data.paragraphs.map((text, i) => (
           <p key={i}>{text}</p>
         ))}
       </div>
       <div className="info-footer">
         <button className="apply-btn" onClick={onApply}>
-          Подать заявку
+          + Подать заявку
         </button>
       </div>
     </div>
