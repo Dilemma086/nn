@@ -1,22 +1,26 @@
 import './InfoPage.css';
+import { SectionContent } from './content';
 
 interface InfoPageProps {
-  title: string;
-  content: string;
+  data: SectionContent;
   onBack: () => void;
   onApply: () => void;
 }
 
-export default function InfoPage({ title, content, onBack, onApply }: InfoPageProps) {
+export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
   return (
     <div className="info-page">
       <div className="info-header">
         <button className="back-btn" onClick={onBack}>← Назад</button>
-        <h1>{title}</h1>
       </div>
+      <h1 className="info-title">{data.title}</h1>
+      {data.subtitle && <h2 className="info-subtitle">{data.subtitle}</h2>}
+      {data.image && (
+        <img src={data.image} alt={data.title} className="info-image" />
+      )}
       <div className="info-content">
-        {content.split('\n').map((line, i) => (
-          <p key={i}>{line}</p>
+        {data.paragraphs.map((text, i) => (
+          <p key={i}>{text}</p>
         ))}
       </div>
       <div className="info-footer">
