@@ -4,6 +4,31 @@
   color: var(--tg-theme-text-color, #000000);
   margin: 8px 0;
 }
+.info-header {
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  position: relative;
+  margin-bottom: 16px;
+  min-height: 32px;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: var(--tg-theme-link-color, #2AABEE);
+  cursor: pointer;
+}
+
+.info-title {
+  text-align: center;
+  margin: 0;
+}
 
 .info-subtitle {
   font-size: 16px;
