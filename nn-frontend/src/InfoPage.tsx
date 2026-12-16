@@ -1,11 +1,20 @@
 import './InfoPage.css';
 import type { SectionContent } from './content';
+import { useEffect } from 'react';
 
 interface InfoPageProps {
   data: SectionContent;
   onBack: () => void;
   onApply: () => void;
 }
+useEffect(() => {
+  if (window.Telegram?.WebApp) {
+    window.Telegram.WebApp.ready();
+    window.Telegram.WebApp.expand();
+    const scheme = window.Telegram.WebApp.colorScheme;
+    document.body.classList.toggle('dark-theme', scheme === 'dark');
+  }
+}, []);
 
 export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
   return (

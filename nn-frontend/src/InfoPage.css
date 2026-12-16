@@ -77,6 +77,10 @@
   cursor: pointer;
   transition: transform 0.1s;
 }
+body.dark-theme .apply-btn {
+  background-color: #27374A;
+  color: #4A7AAC; 
+}
 .info-footer{
   display: flex;
   justify-content: center;

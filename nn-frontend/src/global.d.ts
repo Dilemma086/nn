@@ -6,6 +6,7 @@ declare global {
       WebApp: {
         ready: () => void;
         expand: () => void;
+        colorScheme: 'light' | 'dark';
         initDataUnsafe?: {
           user?: {
             id: number;
