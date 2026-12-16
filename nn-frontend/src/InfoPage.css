@@ -1,5 +1,6 @@
 .info-page{
-  background-color: #F1F1F1;
+  background-color: var(--tg-theme-secondary-bg-color, #F1F1F1);
+  color: var(--tg-theme-text-color, #000000);
 }
 .info-title {
   font-size: 24px;
