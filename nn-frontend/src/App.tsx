@@ -93,7 +93,7 @@ function App() {
             className="menu-button"
             onClick={() => handleMenuClick(item.id)}
           >
-            <span className="menu-icon">{item.icon}</span>
+            {/* <span className="menu-icon">{item.icon}</span> */}
             <span className="menu-label">{item.label}</span>
           </button>
         ))}
