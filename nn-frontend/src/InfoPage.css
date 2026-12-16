@@ -15,7 +15,8 @@
   position: relative;
   margin-bottom: 16px;
   min-height: 52px;
-  background-color: var(--tg-theme-secondary-bg-color, #fff);
+  background: var(--tg-theme-bg-color, #fff);
+  color: var(--tg-theme-text-color, #000000);
 }
 
 .back-btn {
@@ -51,13 +52,16 @@
 .info-content{
   border-radius: 1em;
   margin: 1.5em;
-  background: #fff;
+  background: var(--tg-theme-bg-color, #fff);
+  color: var(--tg-theme-text-color, #000000);
+  padding: 16px;
+  border-radius: 12px;
   text-align: left;
   padding: 1.5em;
 }
 .info-content p {
   padding-top: 1em;
-  color: var(--tg-theme-text-color, #000000);
+  color: inherit;
 }
 .apply-btn{
   display: flex;
