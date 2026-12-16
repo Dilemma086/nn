@@ -13,6 +13,16 @@ body {
   min-height: 100vh;
 }
 
+.header h1,
+.info-header h1 {
+  color: var(--tg-theme-text-color, #000000);
+}
+
+.header p,
+.info-content {
+  color: var(--tg-theme-text-color, #000000);
+}
+
 .header {
   text-align: center;
   margin-bottom: 24px;
