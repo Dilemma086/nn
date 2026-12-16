@@ -65,7 +65,7 @@ function App() {
             className="menu-button"
             onClick={() => handleMenuClick(item.id)}
           >
-            <span className="menu-icon">{item.icon}</span>
+            {/* <span className="menu-icon">{item.icon}</span> */}
             <span className="menu-label">{item.label}</span>
           </button>
         ))}
@@ -74,7 +74,7 @@ function App() {
           className="menu-button ai-button"
           onClick={() => setShowChat(true)}
         >
-          <span className="menu-icon">🤖</span>
+          {/* <span className="menu-icon">🤖</span> */}
           <span className="menu-label">Подобрать с ИИ</span>
         </button>
       </main>
