@@ -1,5 +1,5 @@
 import './InfoPage.css';
-import { SectionContent } from './content';
+import type { SectionContent } from './content';
 
 interface InfoPageProps {
   data: SectionContent;
