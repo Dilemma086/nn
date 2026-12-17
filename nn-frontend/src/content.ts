@@ -3,7 +3,7 @@ export interface SectionContent {
   title: string;
   subtitle?: string;
   paragraphs: string[];
-  image?: string; // путь к фото, например '/images/about.jpg'
+  image?: string;
   icon: string;
 }
 
@@ -22,7 +22,7 @@ export const sectionsData: SectionContent[] = [
       'Что вы получаете: понятную заявку (мы задаём 3–5 вопросов и сразу понимаем, что вам нужно); 1–2 конкретных рекомендации, а не список из 50 объектов; расчёт ипотеки и ежемесячного платежа; сопровождение сделки и проверку документов.',
       'Обещание: если после расчёта выяснится, что объект вам не по бюджету или не по цели — мы скажем это прямо, а не будем «дожимать».'
     ],
-    image: '/images/about.jpg',
+    // image: '/images/about.jpg',
   },
   {
     id: 'achievements',
