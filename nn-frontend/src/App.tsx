@@ -20,9 +20,9 @@ function App() {
 
   const menuItems = [
     // { id: 'buy', label: 'Покупка', icon: '🏠' },
-    { id: 'rent', label: 'Аренда', icon: '🔑' },
     { id: 'new', label: 'Новостройки', icon: '🏗️' },
     { id: 'secondary', label: 'Вторичка', icon: '🏢' },
+    { id: 'rent', label: 'Аренда', icon: '🔑' },
     ...sectionsData.map(s => ({ id: s.id, label: s.title, icon: s.icon })),
   ];
 
