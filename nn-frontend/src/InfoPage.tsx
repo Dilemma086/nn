@@ -22,7 +22,9 @@ function renderBlock(block: Block, index: number) {
     case 'list':
       return (
         <ul key={index}>
-          {block.items.map((item, i) => <li key={i}>{item}</li>)}
+          {block.items.map((item, i) => (
+            <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
+          ))}
         </ul>
       );
 
