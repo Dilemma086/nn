@@ -19,7 +19,7 @@ function App() {
   }, []);
 
   const menuItems = [
-    { id: 'buy', label: 'Покупка', icon: '🏠' },
+    // { id: 'buy', label: 'Покупка', icon: '🏠' },
     { id: 'rent', label: 'Аренда', icon: '🔑' },
     { id: 'new', label: 'Новостройки', icon: '🏗️' },
     { id: 'secondary', label: 'Вторичка', icon: '🏢' },
@@ -75,7 +75,7 @@ function App() {
           onClick={() => setShowChat(true)}
         >
           {/* <span className="menu-icon">🤖</span> */}
-          <span className="menu-label">Подобрать с ИИ</span>
+          <span className="menu-label">Подать заявку</span>
         </button>
       </main>
 
