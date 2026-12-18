@@ -87,3 +87,48 @@ body.dark-theme .apply-btn {
   justify-content: center;
   margin: 20px;
 }
+.info-content h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+  color: var(--tg-theme-text-color, #000000);
+}
+
+.info-content h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+  color: var(--tg-theme-text-color, #000000);
+}
+
+.info-content ul {
+  padding-left: 20px;
+  margin: 8px 0 12px;
+}
+
+.info-content li {
+  margin-bottom: 6px;
+  color: var(--tg-theme-text-color, #000000);
+}
+
+.info-figure {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.info-figure img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.info-figure figcaption {
+  font-size: 13px;
+  color: var(--tg-theme-hint-color, #888888);
+  margin-top: 6px;
+}
+
+.info-cover {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}

@@ -1,5 +1,5 @@
 import './InfoPage.css';
-import type { SectionContent } from './content';
+import type { SectionContent, Block } from './content';
 import { useEffect } from 'react';
 
 interface InfoPageProps {
@@ -8,10 +8,40 @@ interface InfoPageProps {
   onApply: () => void;
 }
 
+function renderBlock(block: Block, index: number) {
+  switch (block.type) {
+    case 'heading':
+      const Tag = block.level === 2 ? 'h2' : 'h3';
+      return <Tag key={index}>{block.text}</Tag>;
+
+    case 'text':
+      return (
+        <p key={index} dangerouslySetInnerHTML={{ __html: block.html }} />
+      );
+
+    case 'list':
+      return (
+        <ul key={index}>
+          {block.items.map((item, i) => <li key={i}>{item}</li>)}
+        </ul>
+      );
+
+    case 'image':
+      return (
+        <figure key={index} className="info-figure">
+          <img src={block.src} alt={block.alt || ''} />
+          {block.caption && <figcaption>{block.caption}</figcaption>}
+        </figure>
+      );
+
+    default:
+      return null;
+  }
+}
 
 export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
   useEffect(() => {
-  if (window.Telegram?.WebApp) {
+    if (window.Telegram?.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
       const scheme = window.Telegram.WebApp.colorScheme;
@@ -23,27 +53,22 @@ export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
     <div className="info-page">
       <div className="info-header">
         <button className="back-btn" onClick={onBack}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
         <h1 className="info-title">{data.title}</h1>
       </div>
-      
-      
-      {data.image && (
-        <img src={data.image} alt={data.title} className="info-image" />
-      )}
+
+      {data.subtitle && <p className="info-subtitle">{data.subtitle}</p>}
+      {data.cover && <img src={data.cover} alt={data.title} className="info-cover" />}
+
       <div className="info-content">
-        {data.subtitle && <h2 className="info-subtitle">{data.subtitle}</h2>}
-        {data.paragraphs.map((text, i) => (
-          <p key={i}>{text}</p>
-        ))}
+        {data.blocks.map(renderBlock)}
       </div>
+
       <div className="info-footer">
-        <button className="apply-btn" onClick={onApply}>
-          + Подать заявку
-        </button>
+        <button className="apply-btn" onClick={onApply}>+ Подать заявку</button>
       </div>
     </div>
   );
