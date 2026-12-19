@@ -19,8 +19,6 @@ function App() {
   }, []);
 
   const menuItems = [
-      
-    { id: 'rent', label: 'Аренда', icon: '🔑' },
     ...sectionsData.map(s => ({ id: s.id, label: s.title, icon: s.icon })),
   ];
 
