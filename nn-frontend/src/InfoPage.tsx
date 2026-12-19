@@ -62,10 +62,11 @@ export default function InfoPage({ data, onBack, onApply }: InfoPageProps) {
         <h1 className="info-title">{data.title}</h1>
       </div>
 
-      {data.subtitle && <p className="info-subtitle">{data.subtitle}</p>}
+      
       {data.cover && <img src={data.cover} alt={data.title} className="info-cover" />}
 
       <div className="info-content">
+        {data.subtitle && <p className="info-subtitle">{data.subtitle}</p>}
         {data.blocks.map(renderBlock)}
       </div>
 
