@@ -44,10 +44,11 @@ export default function ArticlePage({ article, onBack }: ArticlePageProps) {
             <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
-        <h1 className="info-title">{article.title}</h1>
+        
       </div>
       {article.subtitle && <p className="info-subtitle">{article.subtitle}</p>}
       <div className="info-content">
+        <h1 className="info-title">{article.title}</h1>
         {article.blocks.map(renderBlock)}
       </div>
     </div>
