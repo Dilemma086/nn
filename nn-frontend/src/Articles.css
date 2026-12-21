@@ -9,6 +9,10 @@
   display: flex;
   align-items: center;
   margin-bottom: 16px;
+  position: relative;
+  background: var(--tg-theme-bg-color, #fff);
+  color: var(--tg-theme-text-color, #000);
+  min-height: 52px;
 }
 
 .articles-header h1 {
