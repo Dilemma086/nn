@@ -25,6 +25,7 @@ function App() {
 
   const menuItems = [
     ...sectionsData.map(s => ({ id: s.id, label: s.title, icon: s.icon })),
+    { id: 'articles', label: 'Статьи', icon: '📰' },
   ];
 
   const handleMenuClick = (id: string) => {
