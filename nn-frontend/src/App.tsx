@@ -2,11 +2,16 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import Chat from './Chat';
 import InfoPage from './InfoPage';
+import ArticlesListPage from './ArticlesListPage';
+import ArticlePage from './ArticlePage';
 import { sectionsData } from './content';
+import { articlesData } from './articles';
 
 function App() {
   const [showChat, setShowChat] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
+  const [showArticles, setShowArticles] = useState(false);
+  const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
 
   useEffect(() => {
     if (window.Telegram?.WebApp) {
@@ -23,13 +28,28 @@ function App() {
   ];
 
   const handleMenuClick = (id: string) => {
-    const section = sectionsData.find(s => s.id === id);
-    if (section) {
-      setActiveSectionId(id);
-    } else {
-      console.log(`Нажато: ${id}`);
+    if (id === 'articles') {
+      setShowArticles(true);
+      return;
     }
+    const section = sectionsData.find(s => s.id === id);
+    if (section) setActiveSectionId(id);
   };
+
+  if (showArticles) {
+    if (activeArticleId) {
+      const article = articlesData.find(a => a.id === activeArticleId);
+      if (article) {
+        return <ArticlePage article={article} onBack={() => setActiveArticleId(null)} />;
+      }
+    }
+    return (
+      <ArticlesListPage
+        onBack={() => setShowArticles(false)}
+        onOpenArticle={(id) => setActiveArticleId(id)}
+      />
+    );
+  }
 
   if (activeSectionId) {
     const section = sectionsData.find(s => s.id === activeSectionId);
