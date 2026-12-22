@@ -32,13 +32,16 @@ function App() {
   ];
 
   const handleMenuClick = (id: string) => {
-    if (id === 'articles' || id === 'profile') {
-      setShowArticles(true);
-      return;
-    }
+    if (id === 'articles') { setShowArticles(true); return; }
+    if (id === 'profile') { setShowProfile(true); return; }
     const section = sectionsData.find(s => s.id === id);
     if (section) setActiveSectionId(id);
   };
+
+  // 👇 Проверки рендера — здесь, в теле компонента, а НЕ в handleMenuClick
+  if (showProfile) {
+    return <Profile onBack={() => setShowProfile(false)} />;
+  }
 
   if (showArticles) {
     if (activeArticleId) {
@@ -69,10 +72,6 @@ function App() {
         />
       );
     }
-  }
-  
-  if (showProfile) {
-    return <Profile onBack={() => setShowProfile(false)} />;
   }
 
   return (
