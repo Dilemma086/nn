@@ -6,12 +6,14 @@ import ArticlesListPage from './ArticlesListPage';
 import ArticlePage from './ArticlePage';
 import { sectionsData } from './content';
 import { articlesData } from './articles';
+import Profile from './Profile';
 
 function App() {
   const [showChat, setShowChat] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [showArticles, setShowArticles] = useState(false);
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
+  const [showProfile, setShowProfile] = useState(false);
 
   useEffect(() => {
     if (window.Telegram?.WebApp) {
@@ -26,10 +28,11 @@ function App() {
   const menuItems = [
     ...sectionsData.map(s => ({ id: s.id, label: s.title, icon: s.icon })),
     { id: 'articles', label: 'Статьи', icon: '📰' },
+    { id: 'profile', label: 'Личный кабинет', icon: '👤' },
   ];
 
   const handleMenuClick = (id: string) => {
-    if (id === 'articles') {
+    if (id === 'articles' || id === 'profile') {
       setShowArticles(true);
       return;
     }
@@ -66,6 +69,10 @@ function App() {
         />
       );
     }
+  }
+  
+  if (showProfile) {
+    return <Profile onBack={() => setShowProfile(false)} />;
   }
 
   return (

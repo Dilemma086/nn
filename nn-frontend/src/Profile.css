@@ -1,0 +1,58 @@
+.profile-page {
+  min-height: 100vh;
+  background-color: var(--tg-theme-secondary-bg-color, #F1F1F1);
+  color: var(--tg-theme-text-color, #000000);
+  padding: 16px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.profile-header h1 {
+  margin: 0 auto;
+  font-size: 22px;
+}
+
+.profile-card {
+  background-color: var(--tg-theme-bg-color, #fff);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.profile-avatar.placeholder {
+  background-color: var(--tg-theme-button-color, #2AABEE);
+  color: #fff;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-card h2 {
+  margin: 8px 0 4px;
+  font-size: 20px;
+}
+
+.profile-card p {
+  margin: 4px 0;
+  color: var(--tg-theme-hint-color, #888);
+}
+
+.profile-role {
+  margin-top: 12px;
+  font-weight: 500;
+  color: var(--tg-theme-link-color, #2AABEE);
+}
