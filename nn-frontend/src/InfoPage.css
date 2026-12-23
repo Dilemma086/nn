@@ -12,7 +12,8 @@
   display: flex;
   align-items: center;
   justify-content: center; 
-  position: relative;
+  position: fixed;
+  width: 100%;
   margin-bottom: 16px;
   min-height: 52px;
   background: var(--tg-theme-bg-color, #fff);
@@ -53,6 +54,7 @@
 .info-content{
   border-radius: 1em;
   margin: 1.5em;
+  margin-top: 5em;
   background: var(--tg-theme-bg-color, #fff);
   color: var(--tg-theme-text-color, #000000);
   padding: 16px;
