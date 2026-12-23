@@ -9,6 +9,9 @@
   display: flex;
   align-items: center;
   margin-bottom: 16px;
+  min-width: 52px;
+  background: var(--tg-theme-bg-color, #fff);
+  color: var(--tg-theme-text-color, #000);
 }
 
 .profile-header h1 {
@@ -34,7 +37,7 @@
 
 .profile-avatar.placeholder {
   background-color: var(--tg-theme-button-color, #2AABEE);
-  color: #fff;
+  color: var(--tg-theme-text-color, #000);
   font-size: 36px;
   display: flex;
   align-items: center;
