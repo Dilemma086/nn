@@ -10,25 +10,40 @@ interface ProfileData {
   avatarUrl: string | null;
 }
 
-interface ProfileProps {
-  onBack: () => void;
+interface Lead {
+  id: number;
+  type: string;
+  description: string;
+  status: string;
+  created_at: string;
 }
 
-export default function Profile({ onBack }: ProfileProps) {
+interface ProfileProps {
+  onBack: () => void;
+  onOpenLead?: (leadId: number) => void;
+}
+
+export default function Profile({ onBack, onOpenLead }: ProfileProps) {
   const [profile, setProfile] = useState<ProfileData | null>(null);
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Берём userId из URL (?userId=...), из Telegram, либо fallback
     const params = new URLSearchParams(window.location.search);
     const userId =
       params.get('userId') ||
       window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString() ||
       '756458415';
 
-    axios.get(`https://nad-net.ru/api/profile/${userId}`)
-      .then(res => setProfile(res.data))
-      .catch(err => console.error('Profile load error:', err))
+    Promise.all([
+      axios.get(`https://nad-net.ru/api/profile/${userId}`),
+      axios.get(`https://nad-net.ru/api/leads/${userId}`)
+    ])
+      .then(([profileRes, leadsRes]) => {
+        setProfile(profileRes.data);
+        setLeads(leadsRes.data);
+      })
+      .catch(err => console.error('Profile/Leads load error:', err))
       .finally(() => setLoading(false));
   }, []);
 
@@ -38,31 +53,15 @@ export default function Profile({ onBack }: ProfileProps) {
   return (
     <div className="profile-page">
       <div className="profile-header">
-        <button className="back-btn" onClick={onBack}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M15 18L9 12L15 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
+        <button className="back-btn" onClick={onBack}>←</button>
         <h1>Личный кабинет</h1>
       </div>
 
       <div className="profile-card">
         {profile.avatarUrl ? (
-          <img
-            src={`https://nad-net.ru${profile.avatarUrl}`}
-            alt="Аватар"
-            className="profile-avatar"
-          />
+          <img src={`https://nad-net.ru${profile.avatarUrl}`} alt="Аватар" className="profile-avatar" />
         ) : (
-          <div className="profile-avatar placeholder">
-            {profile.firstName.charAt(0).toUpperCase()}
-          </div>
+          <div className="profile-avatar placeholder">{profile.firstName.charAt(0).toUpperCase()}</div>
         )}
         <h2>{profile.firstName}</h2>
         {profile.username && <p>@{profile.username}</p>}
@@ -71,6 +70,25 @@ export default function Profile({ onBack }: ProfileProps) {
            profile.role === 'manager' ? 'Менеджер' :
            profile.role === 'lawyer' ? 'Юрист' : 'Администратор'}
         </p>
+      </div>
+
+      <h2 style={{ margin: '24px 0 12px' }}>Мои заявки</h2>
+      {leads.length === 0 && <p>У вас пока нет заявок.</p>}
+      <div className="leads-list">
+        {leads.map(lead => (
+          <div
+            key={lead.id}
+            className="lead-card"
+            onClick={() => onOpenLead?.(lead.id)}
+          >
+            <div className="lead-header">
+              <strong>Заявка №{lead.id}</strong>
+              <span className={`lead-status ${lead.status}`}>{lead.status}</span>
+            </div>
+            <p>{lead.type}</p>
+            <p className="lead-date">{new Date(lead.created_at).toLocaleString()}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

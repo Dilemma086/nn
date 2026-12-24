@@ -76,3 +76,35 @@
   font-weight: 500;
   color: var(--tg-theme-link-color, #2AABEE);
 }
+.leads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lead-card {
+  background-color: var(--tg-theme-bg-color, #fff);
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--tg-theme-text-color, #000);
+}
+
+.lead-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.lead-status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background-color: var(--tg-theme-secondary-bg-color, #eee);
+}
+
+.lead-date {
+  font-size: 12px;
+  color: var(--tg-theme-hint-color, #888);
+}
