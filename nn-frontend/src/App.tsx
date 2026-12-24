@@ -4,9 +4,18 @@ import Chat from './Chat';
 import InfoPage from './InfoPage';
 import ArticlesListPage from './ArticlesListPage';
 import ArticlePage from './ArticlePage';
+import axios from 'axios';
 import { sectionsData } from './content';
 import { articlesData } from './articles';
 import Profile from './Profile';
+
+interface Lead {
+  id: number;
+  type: string;
+  description: string;
+  status: string;
+  created_at: string;
+}
 
 function App() {
   const [showChat, setShowChat] = useState(false);
@@ -14,6 +23,8 @@ function App() {
   const [showArticles, setShowArticles] = useState(false);
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
   const [showProfile, setShowProfile] = useState(false);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [loadingLeads, setLoadingLeads] = useState(true);
   
 
   useEffect(() => {
@@ -24,12 +35,28 @@ function App() {
       if (bg_color) document.body.style.backgroundColor = bg_color;
       if (text_color) document.body.style.color = text_color;
     }
+
+    // Загружаем заявки пользователя
+    const params = new URLSearchParams(window.location.search);
+    const userId =
+      params.get('userId') ||
+      window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString() ||
+      '756458415';
+
+    axios.get(`https://nad-net.ru/api/leads/${userId}`)
+      .then(res => setLeads(res.data))
+      .catch(err => console.error('Leads load error:', err))
+      .finally(() => setLoadingLeads(false));
+
   }, []);
 
   const menuItems = [
-    ...sectionsData.map(s => ({ id: s.id, label: s.title, icon: s.icon })),
+    
     { id: 'articles', label: 'Статьи', icon: '📰' },
     { id: 'profile', label: 'Личный кабинет', icon: '👤' },
+    ...sectionsData
+    .filter(s => !['buy', 'rent', 'new', 'secondary'].includes(s.id))
+    .map(s => ({ id: s.id, label: s.title, icon: s.icon })),
   ];
 
   const handleMenuClick = (id: string) => {
@@ -102,6 +129,41 @@ function App() {
           <span className="menu-label">Подать заявку</span>
         </button>
       </main>
+       {/* 🔹 Блок «Мои задачи» */}
+      <section className="tasks-section">
+        <div className="tasks-header">
+          <div className="tasks-title">
+            <span className="tasks-icon">📋</span>
+            <span>Мои задачи</span>
+            <span className="tasks-count">{leads.length}</span>
+          </div>
+        </div>
+
+        {loadingLeads && <p>Загрузка...</p>}
+
+        {!loadingLeads && leads.length === 0 && (
+          <p className="no-tasks">У вас пока нет задач</p>
+        )}
+
+        {leads.map(lead => (
+          <div key={lead.id} className="task-card">
+            <div className="task-card-header">
+              <div className="task-title">Заявка №{lead.id}</div>
+              <div className={`task-status ${lead.status}`}>
+                {lead.status === 'new' ? 'Новая' : lead.status === 'in_progress' ? 'В работе' : 'Завершена'}
+              </div>
+            </div>
+            <div className="task-meta">
+              <span>● {lead.type}</span>
+            </div>
+            <div className="task-footer">
+              <span>{new Date(lead.created_at).toLocaleDateString()}</span>
+              <span className="task-arrow">›</span>
+            </div>
+          </div>
+        ))}
+      </section>
+
 
       {showChat && <Chat onClose={() => setShowChat(false)} />}
     </div>
