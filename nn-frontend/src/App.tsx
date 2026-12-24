@@ -8,6 +8,7 @@ import axios from 'axios';
 import { sectionsData } from './content';
 import { articlesData } from './articles';
 import Profile from './Profile';
+import LeadDetailPage from './LeadDetailPage';
 
 interface Lead {
   id: number;
@@ -25,6 +26,7 @@ function App() {
   const [showProfile, setShowProfile] = useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loadingLeads, setLoadingLeads] = useState(true);
+  const [activeLeadId, setActiveLeadId] = useState<number | null>(null);
   
 
   useEffect(() => {
@@ -53,8 +55,8 @@ function App() {
   const menuItems = [
     ...sectionsData
       .map(s => ({ id: s.id, label: s.title, icon: s.icon })),
-    { id: 'profile', label: 'Личный кабинет', icon: '👤' },
     { id: 'articles', label: 'Статьи', icon: '📰' },
+    { id: 'profile', label: 'Личный кабинет', icon: '👤' },
 ];
 
   const handleMenuClick = (id: string) => {
@@ -68,6 +70,21 @@ function App() {
   if (showProfile) {
     return <Profile onBack={() => setShowProfile(false)} />;
   }
+  if (activeLeadId !== null) {
+  const params = new URLSearchParams(window.location.search);
+  const userId =
+    params.get('userId') ||
+    window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString() ||
+    '756458415';
+
+  return (
+    <LeadDetailPage
+      leadId={activeLeadId}
+      userId={userId}
+      onBack={() => setActiveLeadId(null)}
+    />
+  );
+}
 
   if (showArticles) {
     if (activeArticleId) {
@@ -143,7 +160,7 @@ function App() {
         )}
 
         {leads.map(lead => (
-          <div key={lead.id} className="task-card">
+          <div key={lead.id} className="task-card" onClick={() => setActiveLeadId(lead.id)}>
             <div className="task-card-header">
               <div className="task-title">Заявка №{lead.id}</div>
               <div className={`task-status ${lead.status}`}>
