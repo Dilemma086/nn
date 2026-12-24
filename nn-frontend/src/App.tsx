@@ -51,7 +51,6 @@ function App() {
   }, []);
 
   const menuItems = [
-    
     { id: 'articles', label: 'Статьи', icon: '📰' },
     { id: 'profile', label: 'Личный кабинет', icon: '👤' },
     ...sectionsData
@@ -133,7 +132,6 @@ function App() {
       <section className="tasks-section">
         <div className="tasks-header">
           <div className="tasks-title">
-            <span className="tasks-icon">📋</span>
             <span>Мои задачи</span>
             <span className="tasks-count">{leads.length}</span>
           </div>
@@ -154,7 +152,7 @@ function App() {
               </div>
             </div>
             <div className="task-meta">
-              <span>● {lead.type}</span>
+              <span>{lead.type}</span>
             </div>
             <div className="task-footer">
               <span>{new Date(lead.created_at).toLocaleDateString()}</span>
@@ -163,7 +161,6 @@ function App() {
           </div>
         ))}
       </section>
-
 
       {showChat && <Chat onClose={() => setShowChat(false)} />}
     </div>
