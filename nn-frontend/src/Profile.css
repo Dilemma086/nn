@@ -7,6 +7,7 @@
 
 .profile-header {
   display: flex;
+  position: fixed;
   align-items: center;
   margin-bottom: 16px;
   min-width: 52px;
@@ -17,6 +18,18 @@
 .profile-header h1 {
   margin: 0 auto;
   font-size: 22px;
+}
+
+.back-btn{
+  color: var(--tg-theme-link-color, #2aabee);
+    cursor: pointer;
+    background: 0 0;
+    border: none;
+    font-size: 16px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
 }
 
 .profile-card {
