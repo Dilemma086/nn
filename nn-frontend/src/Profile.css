@@ -13,6 +13,7 @@
   min-width: 52px;
   background: var(--tg-theme-bg-color, #fff);
   color: var(--tg-theme-text-color, #000);
+  width: 100%;
 }
 
 .profile-header h1 {
@@ -22,14 +23,14 @@
 
 .back-btn{
   color: var(--tg-theme-link-color, #2aabee);
-    cursor: pointer;
-    background: 0 0;
-    border: none;
-    font-size: 16px;
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
+  cursor: pointer;
+  background: 0 0;
+  border: none;
+  font-size: 16px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
 }
 
 .profile-card {
@@ -37,6 +38,7 @@
   border-radius: 16px;
   padding: 24px;
   text-align: center;
+  margin-top: 5em;
 }
 
 .profile-avatar {
