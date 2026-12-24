@@ -54,7 +54,6 @@ function App() {
   { id: 'profile', label: 'Личный кабинет', icon: '👤' },
   { id: 'articles', label: 'Статьи', icon: '📰' },
   ...sectionsData
-    .filter(s => !['buy', 'rent', 'new', 'secondary'].includes(s.id))
     .map(s => ({ id: s.id, label: s.title, icon: s.icon })),
 ];
 
