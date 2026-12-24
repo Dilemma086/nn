@@ -51,10 +51,10 @@ function App() {
   }, []);
 
   const menuItems = [
-  { id: 'profile', label: 'Личный кабинет', icon: '👤' },
-  { id: 'articles', label: 'Статьи', icon: '📰' },
-  ...sectionsData
-    .map(s => ({ id: s.id, label: s.title, icon: s.icon })),
+    ...sectionsData
+      .map(s => ({ id: s.id, label: s.title, icon: s.icon })),
+    { id: 'profile', label: 'Личный кабинет', icon: '👤' },
+    { id: 'articles', label: 'Статьи', icon: '📰' },
 ];
 
   const handleMenuClick = (id: string) => {
