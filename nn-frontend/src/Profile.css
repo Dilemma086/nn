@@ -2,7 +2,7 @@
   min-height: 100vh;
   background-color: var(--tg-theme-secondary-bg-color, #F1F1F1);
   color: var(--tg-theme-text-color, #000000);
-  padding: 16px;
+  
 }
 
 .profile-header {
@@ -11,8 +11,8 @@
   align-items: center;
   margin-bottom: 16px;
   min-width: 52px;
-  background: var(--tg-theme-bg-color, #fff);
-  color: var(--tg-theme-text-color, #000);
+  background: var(--tg-theme-bg-color, #fff) !important;
+  color: var(--tg-theme-text-color, #000) !important;
   width: 100%;
 }
 
@@ -38,6 +38,7 @@
   border-radius: 16px;
   padding: 24px;
   text-align: center;
+  margin: 1.5em;
   margin-top: 5em;
 }
 
