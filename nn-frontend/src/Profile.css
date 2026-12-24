@@ -2,7 +2,7 @@
   min-height: 100vh;
   background-color: var(--tg-theme-secondary-bg-color, #F1F1F1);
   color: var(--tg-theme-text-color, #000000);
-  
+  padding: 1.5em;
 }
 
 .profile-header {
@@ -38,7 +38,6 @@
   border-radius: 16px;
   padding: 24px;
   text-align: center;
-  margin: 1.5em;
   margin-top: 5em;
 }
 
