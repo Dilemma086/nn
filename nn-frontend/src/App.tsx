@@ -84,7 +84,7 @@ function App() {
       />
     );
   }
-
+  console.log(menuItems)
   if (activeSectionId) {
     const section = sectionsData.find(s => s.id === activeSectionId);
     if (section) {
