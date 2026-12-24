@@ -14,6 +14,7 @@ function App() {
   const [showArticles, setShowArticles] = useState(false);
   const [activeArticleId, setActiveArticleId] = useState<string | null>(null);
   const [showProfile, setShowProfile] = useState(false);
+  
 
   useEffect(() => {
     if (window.Telegram?.WebApp) {
