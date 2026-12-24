@@ -10,15 +10,15 @@
   position: fixed;
   align-items: center;
   margin-bottom: 16px;
-  min-width: 52px;
-  background: var(--tg-theme-bg-color, #fff) !important;
-  color: var(--tg-theme-text-color, #000) !important;
+  min-height: 52px;
+  background: var(--tg-theme-bg-color, #fff);
   width: 100%;
 }
 
 .profile-header h1 {
   margin: 0 auto;
   font-size: 22px;
+  color: var(--tg-theme-text-color, #000);
 }
 
 .back-btn{
@@ -63,6 +63,7 @@
 .profile-card h2 {
   margin: 8px 0 4px;
   font-size: 20px;
+  color: var(--tg-theme-text-color, #000);
 }
 
 .profile-card p {
