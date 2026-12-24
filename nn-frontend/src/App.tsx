@@ -51,12 +51,12 @@ function App() {
   }, []);
 
   const menuItems = [
-    { id: 'articles', label: 'Статьи', icon: '📰' },
-    { id: 'profile', label: 'Личный кабинет', icon: '👤' },
-    ...sectionsData
+  { id: 'profile', label: 'Личный кабинет', icon: '👤' },
+  { id: 'articles', label: 'Статьи', icon: '📰' },
+  ...sectionsData
     .filter(s => !['buy', 'rent', 'new', 'secondary'].includes(s.id))
     .map(s => ({ id: s.id, label: s.title, icon: s.icon })),
-  ];
+];
 
   const handleMenuClick = (id: string) => {
     if (id === 'articles') { setShowArticles(true); return; }
@@ -84,7 +84,7 @@ function App() {
       />
     );
   }
-  console.log(menuItems)
+ 
   if (activeSectionId) {
     const section = sectionsData.find(s => s.id === activeSectionId);
     if (section) {
