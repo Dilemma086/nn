@@ -43,11 +43,13 @@ export default function LeadDetailPage({ leadId, userId, onBack }: LeadDetailPag
   const [loading, setLoading] = useState(true);
   const [commentText, setCommentText] = useState('');
   const [sending, setSending] = useState(false);
+  const [currentStatus, setCurrentStatus] = useState<string>('');
 
   const loadData = () => {
     axios.get(`https://nad-net.ru/api/leads/${leadId}/details`)
       .then(res => {
         setLead(res.data.lead);
+        setCurrentStatus(res.data.lead.status);
         setComments(res.data.comments || []);
         setAttachments(res.data.attachments || []);
       })
@@ -93,6 +95,19 @@ export default function LeadDetailPage({ leadId, userId, onBack }: LeadDetailPag
       console.error('File upload error:', err);
     }
   };
+  
+  const handleStatusChange = async (newStatus: string) => {
+    try {
+      await axios.patch(`https://nad-net.ru/api/leads/${leadId}/status`, {
+        userId,
+        status: newStatus
+      });
+      setCurrentStatus(newStatus);
+    } catch (err) {
+      console.error('Status change error:', err);
+      alert('Не удалось изменить статус');
+    }
+  };
 
   if (loading) return <div className="lead-detail-page"><p>Загрузка...</p></div>;
   if (!lead) return <div className="lead-detail-page"><p>Заявка не найдена</p></div>;
@@ -122,6 +137,14 @@ export default function LeadDetailPage({ leadId, userId, onBack }: LeadDetailPag
         {parsedDesc.budget && <p><b>Бюджет:</b> {parsedDesc.budget}</p>}
         {parsedDesc.phone && <p><b>Телефон:</b> {parsedDesc.phone}</p>}
         {parsedDesc.comment && <p><b>Пожелания:</b> {parsedDesc.comment}</p>}
+      </div>
+      <div className="status-selector">
+        <label>Статус:</label>
+        <select value={currentStatus} onChange={e => handleStatusChange(e.target.value)}>
+          <option value="new">Новая</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Завершена</option>
+        </select>
       </div>
 
       <h2>Комментарии</h2>
