@@ -12,7 +12,10 @@
   min-height: 52px;
   width: 100%;
   position: relative;
+  background: var(--tg-theme-bg-color, #fff);
+  color: var(--tg-theme-text-color, #000);
 }
+
 .back-btn{
   position: absolute;
   top: 50%;
