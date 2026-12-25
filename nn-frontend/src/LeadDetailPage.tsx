@@ -103,7 +103,11 @@ export default function LeadDetailPage({ leadId, userId, onBack }: LeadDetailPag
   return (
     <div className="lead-detail-page">
       <div className="lead-detail-header">
-        <button className="back-btn" onClick={onBack}>←</button>
+        <button className="back-btn" onClick={onBack}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
         <h1>Заявка №{lead.id}</h1>
       </div>
 
