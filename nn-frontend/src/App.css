@@ -119,19 +119,21 @@ body {
 }
 
 .task-status {
+  position: absolute;
+  right: 0;
+  top: 0px;
   font-size: 12px;
   padding: 0px 12px;
   border-bottom-left-radius: 12px;
   border-top-right-radius: 12px;
   font-weight: 500;
+  
 }
 
 .task-status.new {
   background-color: #194235;
   color: #22C55E;
-  position: absolute;
-  right: 0;
-  top: 0px;
+  
 }
 
 .task-status.in_progress {
