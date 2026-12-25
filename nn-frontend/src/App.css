@@ -121,7 +121,8 @@ body {
 .task-status {
   font-size: 12px;
   padding: 0px 12px;
-  border-radius: 8px;
+  border-bottom-left-radius: 12px;
+  border-top-right-radius: 12px;
   font-weight: 500;
 }
 
@@ -131,18 +132,16 @@ body {
   position: absolute;
   right: 0;
   top: 0px;
-  border-bottom-left-radius: 12px;
-  border-top-right-radius: 12px;
 }
 
 .task-status.in_progress {
-  background-color: #f9a825;
-  color: #000;
+  background-color: #1E3454;
+  color: #3B82F6;
 }
 
 .task-status.done {
   background-color: #424242;
-  color: #fff;
+  color: #708499;
 }
 
 .task-meta {
