@@ -104,6 +104,7 @@ body {
   padding: 12px 16px;
   margin-bottom: 10px;
   color: var(--tg-theme-text-color, #000);
+  position: relative;
 }
 
 .task-card-header {
@@ -119,7 +120,7 @@ body {
 
 .task-status {
   font-size: 12px;
-  padding: 2px 8px;
+  padding: 0px 12px;
   border-radius: 8px;
   font-weight: 500;
 }
@@ -127,6 +128,11 @@ body {
 .task-status.new {
   background-color: #2e7d32;
   color: #fff;
+  position: absolute;
+  right: 0;
+  top: 0px;
+  border-bottom-left-radius: 12px;
+  border-top-right-radius: 12px;
 }
 
 .task-status.in_progress {
