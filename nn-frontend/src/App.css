@@ -131,19 +131,34 @@ body {
 }
 
 .task-status.new {
-  background-color: #194235;
+  background-color: #E9F9EF;
   color: #22C55E;
-  
 }
 
 .task-status.in_progress {
-  background-color: #1E3454;
+  background-color: #EBF3FE;
   color: #3B82F6;
 }
 
 .task-status.done {
+  background-color: #7a7a7a;
+  color: #949494;
+}
+
+/* Тёмная тема */
+body.dark-theme .task-status.new {
+  background-color: #194235;
+  color: #22C55E;
+}
+
+body.dark-theme .task-status.in_progress {
+  background-color: #1E3454;
+  color: #3B82F6;
+}
+
+body.dark-theme .task-status.done {
   background-color: #424242;
-  color: #708499;
+  color: #1CA34E;
 }
 
 .task-meta {
