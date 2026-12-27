@@ -1,0 +1,43 @@
+.objects-section {
+  margin-top: 24px;
+}
+
+.object-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--tg-theme-bg-color, #fff);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  color: var(--tg-theme-text-color, #000);
+}
+
+.object-title { font-weight: 600; }
+.object-address { font-size: 13px; color: var(--tg-theme-hint-color, #888); }
+.object-arrow { font-size: 18px; color: var(--tg-theme-hint-color, #888); }
+
+.object-add {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.object-add input, .object-add textarea {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background-color: var(--tg-theme-bg-color, #fff);
+  color: var(--tg-theme-text-color, #000);
+}
+
+.object-add button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--tg-theme-button-color, #2AABEE);
+  color: var(--tg-theme-button-text-color, #fff);
+  cursor: pointer;
+}
