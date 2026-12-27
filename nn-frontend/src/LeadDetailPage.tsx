@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import './LeadDetailPage.css';
-import LeadObjects from './LeadObjects';
-import ObjectDetailPage from './ObjectDetailPage';
+
 
 interface Comment {
   id: number;
@@ -46,7 +45,6 @@ export default function LeadDetailPage({ leadId, userId, onBack }: LeadDetailPag
   const [commentText, setCommentText] = useState('');
   const [sending, setSending] = useState(false);
   const [currentStatus, setCurrentStatus] = useState<string>('');
-  const [activeObjectId, setActiveObjectId] = useState<number | null>(null);
 
   const loadData = () => {
     axios.get(`https://nad-net.ru/api/leads/${leadId}/details`)
@@ -150,12 +148,6 @@ export default function LeadDetailPage({ leadId, userId, onBack }: LeadDetailPag
         </select>
       </div>
 
-      <LeadObjects
-        leadId={leadId}
-        userId={userId}
-        onOpenObject={(id) => setActiveObjectId(id)}
-      />
-      
       <h2>Комментарии</h2>
       <div className="comments-list">
         {comments.length === 0 && <p>Комментариев пока нет</p>}
