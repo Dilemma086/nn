@@ -37,10 +37,17 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(true);
 
+  const [cadastralNumber, setCadastralNumber] = useState('');
+  const [egrnData, setEgrnData] = useState<any>(null);
+  const [checking, setChecking] = useState(false);
+
   const load = () => {
     axios.get(`https://nad-net.ru/api/objects/${objectId}/details`)
       .then(res => {
         setObject(res.data.object);
+        if (res.data.object.egrn_data) {
+          try { setEgrnData(JSON.parse(res.data.object.egrn_data)); } catch {}
+        };
         setComments(res.data.comments || []);
         setAttachments(res.data.attachments || []);
       })
@@ -69,6 +76,23 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
     load();
   };
 
+  const handleCheckEgrn = async () => {
+    if (!cadastralNumber.trim()) return;
+    setChecking(true);
+    try {
+      const res = await axios.post(`https://nad-net.ru/api/objects/${objectId}/check-egrn`, {
+        userId,
+        cadastralNumber: cadastralNumber.trim()
+      });
+      setEgrnData(res.data.data);
+    } catch (err) {
+      console.error('EGRN check error:', err);
+      alert('Не удалось проверить ЕГРН');
+    } finally {
+      setChecking(false);
+    }
+  };
+
   if (loading) return <div className="lead-detail-page"><p>Загрузка...</p></div>;
   if (!object) return <div className="lead-detail-page"><p>Объект не найден</p></div>;
 
@@ -83,6 +107,24 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
         {object.address && <p><b>Адрес:</b> {object.address}</p>}
         {object.description && <p><b>Описание:</b> {object.description}</p>}
         <p><b>Создан:</b> {new Date(object.created_at).toLocaleString()}</p>
+      </div>
+      <div className="egrn-section">
+        <h3>Проверка ЕГРН</h3>
+        <input
+          placeholder="Кадастровый номер (например, 77:01:0001001:1234)"
+          value={cadastralNumber}
+          onChange={e => setCadastralNumber(e.target.value)}
+        />
+        <button onClick={handleCheckEgrn} disabled={checking}>
+          {checking ? 'Проверка...' : 'Проверить ЕГРН'}
+        </button>
+
+        {egrnData && (
+          <div className="egrn-result">
+            <h4>Результат проверки</h4>
+            <pre>{JSON.stringify(egrnData, null, 2)}</pre>
+          </div>
+        )}
       </div>
 
       <h2>Комментарии</h2>

@@ -105,3 +105,37 @@
   background-color: var(--tg-theme-bg-color, #fff);
   color: var(--tg-theme-text-color, #000);
 }
+
+.egrn-section {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--tg-theme-bg-color, #fff);
+  border-radius: 12px;
+}
+
+.egrn-section input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+  margin-bottom: 8px;
+}
+
+.egrn-section button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--tg-theme-button-color, #2AABEE);
+  color: #fff;
+  cursor: pointer;
+}
+
+.egrn-result pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+  background-color: var(--tg-theme-secondary-bg-color, #f1f1f1);
+  padding: 8px;
+  border-radius: 8px;
+  max-height: 300px;
+  overflow: auto;
+}
