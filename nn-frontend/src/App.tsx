@@ -16,6 +16,7 @@ interface Lead {
   description: string;
   status: string;
   created_at: string;
+  objects_count: number;
 }
 
 function App() {
@@ -169,7 +170,12 @@ function App() {
             </div>
             <div className="task-meta">
               <span>{lead.type}</span>
-            </div>
+              {lead.objects_count > 0 && (
+                <span className="task-objects-count">
+                  Объектов: {lead.objects_count}
+                </span>
+              )}
+            </div>            
             <div className="task-footer">
               <span>{new Date(lead.created_at).toLocaleDateString()}</span>
               <span className="task-arrow">›</span>

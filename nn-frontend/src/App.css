@@ -184,3 +184,15 @@ body.dark-theme .task-status.done {
   font-size: 14px;
   color: var(--tg-theme-hint-color, #888);
 }
+
+.task-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--tg-theme-hint-color, #888);
+  margin: 6px 0;
+}
+
+.task-objects-count {
+  font-weight: 500;
+}
