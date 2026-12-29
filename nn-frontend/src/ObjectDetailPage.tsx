@@ -33,7 +33,7 @@ interface ObjectDetailPageProps {
 function renderEgrn(data: any) {
   if (!data) return null;
 
-  const items = data.list || data.result?.list || data.objects || [];
+  const items = data.list || data.result?.list || [];
   if (!Array.isArray(items) || items.length === 0) {
     return <p>По заданному номеру ничего не найдено.</p>;
   }
@@ -42,13 +42,47 @@ function renderEgrn(data: any) {
     <div className="egrn-list">
       {items.map((item: any, idx: number) => (
         <div key={idx} className="egrn-item">
-          <div className="egrn-row"><b>Тип объекта:</b> {item.obj_type || '—'}</div>
           <div className="egrn-row"><b>Кадастровый номер:</b> {item.cad_num || '—'}</div>
+          <div className="egrn-row"><b>Тип объекта:</b> {item.obj_type || '—'}</div>
+          {item.oks_type && <div className="egrn-row"><b>Вид ОКС:</b> {item.oks_type}</div>}
+          {item.oks_type_more && <div className="egrn-row"><b>Уточнение:</b> {item.oks_type_more}</div>}
+          {item.oks_purpose && <div className="egrn-row"><b>Назначение:</b> {item.oks_purpose}</div>}
           <div className="egrn-row"><b>Адрес:</b> {item.address || '—'}</div>
-          <div className="egrn-row"><b>Площадь:</b> {item.area ? `${item.area} кв.м` : '—'}</div>
-          <div className="egrn-row"><b>Кадастровая стоимость:</b> {item.cad_cost || '—'}</div>
+          <div className="egrn-row"><b>Площадь:</b> {item.area ? `${item.area} ${item.unit || 'кв.м'}` : '—'}</div>
+          {item.floor && <div className="egrn-row"><b>Этаж:</b> {item.floor}</div>}
           <div className="egrn-row"><b>Статус:</b> {item.status || '—'}</div>
-          {/* Если есть другие поля — добавьте аналогично */}
+          {item.reg_date && <div className="egrn-row"><b>Дата регистрации:</b> {item.reg_date}</div>}
+          <div className="egrn-row"><b>Кадастровая стоимость:</b> {item.cad_cost || '—'}</div>
+          {item.cost_definition_date && (
+            <div className="egrn-row"><b>Дата определения стоимости:</b> {item.cost_definition_date}</div>
+          )}
+          {item.ownersheep_type && <div className="egrn-row"><b>Тип собственности:</b> {item.ownersheep_type}</div>}
+          {item.refresh_date && <div className="egrn-row"><b>Дата обновления:</b> {item.refresh_date}</div>}
+          {item.update_date && <div className="egrn-row"><b>Дата актуализации:</b> {item.update_date}</div>}
+
+          {Array.isArray(item.rights) && item.rights.length > 0 && (
+            <div className="egrn-row">
+              <b>Права:</b>
+              <ul>
+                {item.rights.map((r: any, i: number) => (
+                  <li key={i}>
+                    {r.right}{r.restriction ? ` (ограничение: ${r.restriction})` : ''}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {Array.isArray(item.prev_nums) && item.prev_nums.length > 0 && (
+            <div className="egrn-row">
+              <b>Предыдущие номера:</b>
+              <ul>
+                {item.prev_nums.map((p: any, i: number) => (
+                  <li key={i}>{p.type}: {p.value}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       ))}
     </div>

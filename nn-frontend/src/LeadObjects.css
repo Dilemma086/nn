@@ -56,10 +56,16 @@
 
 .egrn-row {
   font-size: 14px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   color: var(--tg-theme-text-color, #000);
 }
 
-.egrn-row b {
-  font-weight: 600;
+.egrn-row ul {
+  margin: 4px 0 0 16px;
+  padding: 0;
+}
+
+.egrn-row li {
+  font-size: 13px;
+  margin-bottom: 2px;
 }
