@@ -41,3 +41,25 @@
   color: var(--tg-theme-button-text-color, #fff);
   cursor: pointer;
 }
+
+.egrn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.egrn-item {
+  background-color: var(--tg-theme-secondary-bg-color, #f1f1f1);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.egrn-row {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--tg-theme-text-color, #000);
+}
+
+.egrn-row b {
+  font-weight: 600;
+}

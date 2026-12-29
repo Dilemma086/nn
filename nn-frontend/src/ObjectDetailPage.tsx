@@ -30,6 +30,31 @@ interface ObjectDetailPageProps {
   onBack: () => void;
 }
 
+function renderEgrn(data: any) {
+  if (!data) return null;
+
+  const items = data.list || data.result?.list || data.objects || [];
+  if (!Array.isArray(items) || items.length === 0) {
+    return <p>По заданному номеру ничего не найдено.</p>;
+  }
+
+  return (
+    <div className="egrn-list">
+      {items.map((item: any, idx: number) => (
+        <div key={idx} className="egrn-item">
+          <div className="egrn-row"><b>Тип объекта:</b> {item.obj_type || '—'}</div>
+          <div className="egrn-row"><b>Кадастровый номер:</b> {item.cad_num || '—'}</div>
+          <div className="egrn-row"><b>Адрес:</b> {item.address || '—'}</div>
+          <div className="egrn-row"><b>Площадь:</b> {item.area ? `${item.area} кв.м` : '—'}</div>
+          <div className="egrn-row"><b>Кадастровая стоимость:</b> {item.cad_cost || '—'}</div>
+          <div className="egrn-row"><b>Статус:</b> {item.status || '—'}</div>
+          {/* Если есть другие поля — добавьте аналогично */}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDetailPageProps) {
   const [object, setObject] = useState<ObjectDetail | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -122,7 +147,7 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
         {egrnData && (
           <div className="egrn-result">
             <h4>Результат проверки</h4>
-            <pre>{JSON.stringify(egrnData, null, 2)}</pre>
+            {renderEgrn(egrnData)}
           </div>
         )}
       </div>
