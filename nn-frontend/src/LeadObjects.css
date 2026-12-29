@@ -70,5 +70,21 @@
 .egrn-row li {
   font-size: 13px;
   margin-bottom: 2px;
-  
+}
+
+.egrn-order-section {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--tg-theme-bg-color, #fff);
+  border-radius: 12px;
+}
+.egrn-order-section button {
+  margin-right: 8px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--tg-theme-button-color, #2AABEE);
+  color: #fff;
+  cursor: pointer;
 }

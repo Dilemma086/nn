@@ -100,6 +100,11 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
   const [egrnData, setEgrnData] = useState<any>(null);
   const [checking, setChecking] = useState(false);
 
+  const [egrnOrderId, setEgrnOrderId] = useState<string>('');
+  const [egrnOrderStatus, setEgrnOrderStatus] = useState<string>('');
+  const [egrnPdfUrl, setEgrnPdfUrl] = useState<string>('');
+  const [orderLoading, setOrderLoading] = useState(false);
+
   const load = () => {
     axios.get(`https://nad-net.ru/api/objects/${objectId}/details`)
       .then(res => {
@@ -109,6 +114,9 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
         };
         setComments(res.data.comments || []);
         setAttachments(res.data.attachments || []);
+        setEgrnOrderId(res.data.object.egrn_order_id || '');
+        setEgrnOrderStatus(res.data.object.egrn_order_status || '');
+        setEgrnPdfUrl(res.data.object.egrn_pdf_path || '');
       })
       .catch(err => console.error('Object details error:', err))
       .finally(() => setLoading(false));
@@ -152,6 +160,53 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
     }
   };
 
+  const handleCreateOrder = async () => {
+  if (!cadastralNumber.trim()) return alert('Введите кадастровый номер');
+  setOrderLoading(true);
+  try {
+    const res = await axios.post(`https://nad-net.ru/api/objects/${objectId}/egrn-order`, {
+      userId, cadastralNumber: cadastralNumber.trim()
+    });
+    setEgrnOrderId(res.data.order_id);
+    setEgrnOrderStatus('Создан');
+  } catch (err) {
+    alert('Ошибка заказа выписки');
+  } finally {
+    setOrderLoading(false);
+  }
+};
+
+  const handleCheckOrder = async () => {
+    if (!egrnOrderId) return;
+    setOrderLoading(true);
+    try {
+      const res = await axios.post(`https://nad-net.ru/api/objects/${objectId}/egrn-order/check`, {
+        userId, orderId: egrnOrderId
+      });
+      setEgrnOrderStatus(res.data.status);
+    } catch (err) {
+      alert('Ошибка проверки статуса');
+    } finally {
+      setOrderLoading(false);
+    }
+  };
+
+  const handleDownloadPdf = async () => {
+    if (!egrnOrderId) return;
+    setOrderLoading(true);
+    try {
+      const res = await axios.post(`https://nad-net.ru/api/objects/${objectId}/egrn-order/download`, {
+        userId, orderId: egrnOrderId
+      });
+      setEgrnPdfUrl(res.data.pdf_url);
+      window.open(`https://nad-net.ru${res.data.pdf_url}`, '_blank');
+    } catch (err: any) {
+      alert(err.response?.data?.error || 'Документ ещё не готов');
+    } finally {
+      setOrderLoading(false);
+    }
+  };
+
   if (loading) return <div className="lead-detail-page"><p>Загрузка...</p></div>;
   if (!object) return <div className="lead-detail-page"><p>Объект не найден</p></div>;
 
@@ -183,6 +238,26 @@ export default function ObjectDetailPage({ objectId, userId, onBack }: ObjectDet
             <h4>Результат проверки</h4>
             {renderEgrn(egrnData)}
           </div>
+        )}
+      </div>
+      
+      <div className="egrn-order-section">
+        <h3>Заказ выписки ЕГРН (PDF)</h3>
+
+        {!egrnOrderId ? (
+          <button onClick={handleCreateOrder} disabled={orderLoading}>
+            {orderLoading ? 'Создание...' : 'Заказать выписку'}
+          </button>
+        ) : (
+          <>
+            <p><b>ID заказа:</b> {egrnOrderId}</p>
+            <p><b>Статус:</b> {egrnOrderStatus || '—'}</p>
+            <button onClick={handleCheckOrder} disabled={orderLoading}>Проверить статус</button>
+            <button onClick={handleDownloadPdf} disabled={orderLoading}>Скачать PDF</button>
+            {egrnPdfUrl && (
+              <p><a href={`https://nad-net.ru${egrnPdfUrl}`} target="_blank" rel="noreferrer">Открыть PDF</a></p>
+            )}
+          </>
         )}
       </div>
 
